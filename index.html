@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GiftFlow 更新</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111;color:#fff;font-family:sans-serif;padding:24px;box-sizing:border-box}
+.card{width:100%;max-width:420px;text-align:center}
+h1{font-size:24px;margin:0 0 12px}
+p{color:#ccc;font-size:14px;line-height:1.6;margin:0 0 24px}
+a.btn{display:block;padding:20px 16px;border-radius:14px;background:#16a34a;color:#fff;text-decoration:none;font-size:20px;font-weight:700}
+.sub{margin-top:16px;font-size:13px;color:#999}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>GiftFlow 最新版</h1>
+<p>自動でダウンロードが始まります。<br>始まらない場合は下のボタンを押してください。</p>
+<a id="dl" class="btn" href="https://github.com/yuuja50-ui/giftflow-apk/releases/latest/download/GiftFlow.apk">最新 APK をダウンロード</a>
+<p class="sub">Chrome の右上「⋮」→「ホーム画面に追加」でアイコンを置けます。</p>
+</div>
+<script>
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    window.location.href = document.getElementById('dl').href;
+  }, 400);
+});
+</script>
+</body>
+</html>
