@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>GiftFlow 更新</title>
 <style>
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111;color:#fff;font-family:sans-serif;padding:24px;box-sizing:border-box}
@@ -21,11 +24,35 @@ a.btn{display:block;padding:20px 16px;border-radius:14px;background:#16a34a;colo
 <p class="sub">Chrome の右上「⋮」→「ホーム画面に追加」でアイコンを置けます。</p>
 </div>
 <script>
-window.addEventListener('load', function () {
-  setTimeout(function () {
-    window.location.href = document.getElementById('dl').href;
-  }, 400);
-});
+(function () {
+  var baseUrl = 'https://github.com/yuuja50-ui/giftflow-apk/releases/latest/download/GiftFlow.apk';
+  var link = document.getElementById('dl');
+  var lastStartedAt = 0;
+  function buildUrl() {
+    var url = baseUrl + '?t=' + Date.now();
+    link.href = url;
+    return url;
+  }
+  function triggerDownload() {
+    var now = Date.now();
+    if (now - lastStartedAt < 800) return;
+    lastStartedAt = now;
+    window.location.href = buildUrl();
+  }
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    triggerDownload();
+  });
+  window.addEventListener('load', function () {
+    setTimeout(triggerDownload, 350);
+  });
+  window.addEventListener('pageshow', function (e) {
+    buildUrl();
+    if (e.persisted) {
+      setTimeout(triggerDownload, 350);
+    }
+  });
+})();
 </script>
 </body>
 </html>
