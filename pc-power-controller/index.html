@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC電源コントローラー｜ダウンロード・使い方ガイド</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --card: #131c31;
+      --card-2: #1a2640;
+      --border: #2a395c;
+      --text: #eef2ff;
+      --muted: #9fb0d3;
+      --primary: #3b82f6;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .hero {
+      text-align: center;
+      background: rgba(19, 28, 49, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 20px;
+      margin-bottom: 22px;
+    }
+    .hero-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+    .lead {
+      margin: 0 auto 20px;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 14px 24px;
+      min-height: 52px;
+      font-size: 1rem;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    }
+    .btn-sub {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .badge {
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 1.18rem;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .flow-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      font-size: 0.88rem;
+    }
+    .flow-box strong {
+      display: block;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .step {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(42, 57, 92, 0.65);
+    }
+    .step:first-of-type { border-top: none; padding-top: 0; }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-body h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+    .step-body p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    pre {
+      margin: 8px 0 0;
+      padding: 12px 14px;
+      background: #070d18;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      color: #dbeafe;
+    }
+    .tips ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .tips li { margin-bottom: 6px; }
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 0.88rem;
+    }
+    .file-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .file-link {
+      display: block;
+      text-decoration: none;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .file-link span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+    @media (max-width: 640px) {
+      .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img src="./static/icon.svg" alt="" class="hero-icon" />
+      <h1>PC電源コントローラー</h1>
+      <p class="lead">
+        Androidスマホのホーム画面から、自宅PCを <strong>起動（Wake-on-LAN）・再起動・シャットダウン</strong>。<br />
+        Python標準ライブラリのみなので <code>pip install</code> もビルドも不要です。
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://raw.githubusercontent.com/yuuja50-ui/giftflow-apk/main/pc-power-controller/pc-power-controller.zip">
+          一式をダウンロード（ZIP）
+        </a>
+        <a class="btn btn-sub" href="https://github.com/yuuja50-ui/giftflow-apk/tree/main/pc-power-controller">
+          GitHubでファイル一覧を見る
+        </a>
+      </div>
+      <div class="badges">
+        <span class="badge">PWA（ホーム画面に追加OK）</span>
+        <span class="badge">pip install 不要</span>
+        <span class="badge">Windows起動バッチ付き</span>
+        <span class="badge">テスト起動（--dry-run）対応</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>全体のしくみ</h2>
+      <div class="flow">
+        <div class="flow-box">
+          <strong>① スマホ（PWA）</strong>
+          Chromeで開いてホーム画面に追加。ボタンひとつで操作
+        </div>
+        <div class="flow-box">
+          <strong>② server.py（中継）</strong>
+          常時起動PC/ミニPC/ラズパイ等で動かし、起動パケットと命令を中継
+        </div>
+        <div class="flow-box">
+          <strong>③ 操作対象のPC</strong>
+          電源OFF時はWoLで起動。稼働中は pc_agent.py が再起動・終了
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>かんたん3ステップ</h2>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>ZIPをダウンロードして解凍</h3>
+          <p>上の青いボタンから <code>pc-power-controller.zip</code> をダウンロードして、好きなフォルダに解凍します（Python 3 が必要です）。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>サーバーとエージェントを起動</h3>
+          <p>Windowsならフォルダ内のバッチファイルをダブルクリックするだけで起動できます。</p>
+          <p>
+            ・サーバー側：<code>サーバーを起動.bat</code>（初期PIN：<code>1234</code>）<br />
+            ・対象PC側：<code>操作対象PCエージェントを起動.bat</code>（初期トークン：<code>agent1234</code>）<br />
+            ・電源を切らずに試す：<code>テスト起動（電源オフなし）.bat</code>
+          </p>
+          <pre><code># コマンド起動（Linux / macOS / Windows共通）
+python3 server.py --port 8080 --token 任意のPIN
+python3 pc_agent.py --port 8765 --token 任意のトークン</code></pre>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>スマホで開いて「ホーム画面に追加」</h3>
+          <p>
+            サーバーの黒い画面に出る URL（例：<code>http://192.168.11.XX:8080</code>）を Android の Chrome で開き、
+            メニュー <code>⋮</code> → <strong>「ホーム画面に追加」</strong> を押します。<br />
+            右上の「<strong>PIN</strong>」を入力後、「<strong>＋ 追加</strong>」でエージェント画面に出ている IP・MAC・トークンを登録すれば完了です。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tips">
+      <h2>よくある確認ポイント</h2>
+      <ul>
+        <li><strong>電源オフから起動（Wake-on-LAN）するには：</strong>BIOSで <code>Wake on LAN</code> を有効・<code>ErP Ready</code> を無効にし、Windowsでは高速スタートアップをオフ＆LANアダプタ設定で Magic Packet を有効にします。</li>
+        <li><strong>外出先（モバイル回線）から使うには：</strong>ルーターのポート開放は危険なので、<strong>Tailscale</strong> や <strong>WireGuard</strong> などのVPN経由でアクセスしてください。</li>
+      </ul>
+      <div class="note">
+        ※ 初期PIN（<code>1234</code>）と初期トークン（<code>agent1234</code>）は、運用時に必ず自分専用の文字列に変更してください（同フォルダに <code>pin.txt</code> / <code>agent_token.txt</code> を置くとバッチ起動時に自動読み込みされます）。
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>主なファイルへの直リンク</h2>
+      <div class="file-list">
+        <a class="file-link" href="https://github.com/yuuja50-ui/giftflow-apk/blob/main/pc-power-controller/server.py">
+          server.py <span>Web UI配信・WoL送信・認証</span>
+        </a>
+        <a class="file-link" href="https://github.com/yuuja50-ui/giftflow-apk/blob/main/pc-power-controller/pc_agent.py">
+          pc_agent.py <span>対象PC側エージェント</span>
+        </a>
+        <a class="file-link" href="https://github.com/yuuja50-ui/giftflow-apk/blob/main/pc-power-controller/README.md">
+          README.md <span>詳細マニュアル</span>
+        </a>
+        <a class="file-link" href="https://github.com/yuuja50-ui/giftflow-apk/tree/main/pc-power-controller/static">
+          static/ <span>PWA画面（HTML/CSS/JS/SW）</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>PC電源コントローラー</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icon.svg" alt="" class="brand-icon" />
+      <div>
+        <h1>PC電源コントローラー</h1>
+        <p class="subtitle" id="connSummary">接続確認中…</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="refreshBtn" class="btn btn-ghost" title="状態を更新">更新</button>
+      <button id="authBtn" class="btn btn-ghost" title="接続設定">PIN</button>
+      <button id="addBtn" class="btn btn-primary">＋ 追加</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authWarning" class="banner banner-warn hidden">
+      サーバー認証が必要です。右上の「PIN」から接続PINを入力してください。
+    </section>
+
+    <section id="pcList" class="pc-grid"></section>
+
+    <section id="emptyState" class="empty-state hidden">
+      <p>まだPCが登録されていません。</p>
+      <button id="emptyAddBtn" class="btn btn-primary btn-lg">＋ 最初のPCを追加</button>
+    </section>
+  </main>
+
+  <!-- 接続PINモーダル -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="authModalTitle">接続情報（PIN）</h2>
+        <button class="icon-close" data-close="authModal" aria-label="閉じる">×</button>
+      </div>
+      <form id="authForm" class="modal-body">
+        <label class="field">
+          <span class="field-label">サーバー PIN / トークン</span>
+          <input id="tokenInput" type="password" autocomplete="off" placeholder="例: 1234" />
+        </label>
+        <p class="hint"><code>server.py --token ...</code> に指定した値を入力します（端末に保存されます）。</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="authModal">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存して接続</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PC追加・編集モーダル -->
+  <div id="pcModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pcModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="pcModalTitle">PCを追加</h2>
+        <button class="icon-close" data-close="pcModal" aria-label="閉じる">×</button>
+      </div>
+      <form id="pcForm" class="modal-body">
+        <input id="pcId" type="hidden" />
+        <label class="field">
+          <span class="field-label">PC名（必須）</span>
+          <input id="pcName" type="text" required placeholder="例: メインPC" />
+        </label>
+        <label class="field">
+          <span class="field-label">MACアドレス（必須・WoL起動用）</span>
+          <input id="pcMac" type="text" required placeholder="例: AA:BB:CC:DD:EE:FF" />
+        </label>
+        <label class="field">
+          <span class="field-label">IPアドレス（再起動・シャットダウン・死活監視用）</span>
+          <input id="pcIp" type="text" placeholder="例: 192.168.11.10" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">ブロードキャストIP</span>
+            <input id="pcBroadcast" type="text" value="255.255.255.255" placeholder="255.255.255.255" />
+          </label>
+          <label class="field">
+            <span class="field-label">WoLポート</span>
+            <input id="pcWolPort" type="number" min="1" max="65535" value="9" />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">エージェントポート（既定 8765）</span>
+          <input id="pcAgentPort" type="number" min="0" max="65535" value="8765" />
+        </label>
+        <label class="field">
+          <span class="field-label">エージェントトークン（pc_agent.py の --token）</span>
+          <input id="pcAgentToken" type="password" autocomplete="off" placeholder="例: agent1234（変更時のみ入力）" />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="pcModal">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 確認モーダル -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle">確認</h2>
+        <button class="icon-close" data-close="confirmModal" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="confirm-text"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="confirmModal">キャンセル</button>
+          <button type="button" id="confirmOkBtn" class="btn btn-danger">実行する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
